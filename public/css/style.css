@@ -1,0 +1,170 @@
+/* ==========================================
+   CUSTOM CSS - Tailwind Utility Companions
+   ========================================== */
+
+/* Smooth Scroll Global */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Pseudo-element for Titles */
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background-color: #C5A059; /* secondary color */
+    margin: 10px auto 0 auto;
+}
+
+.luxury-title::after {
+    display: none; 
+}
+
+/* Custom Outlines for Frames (About & Contact) */
+.outline-frame-about {
+    outline: 4px solid #FAF6F0; /* light color */
+    outline-offset: 4px;
+}
+
+.shadow-frame-about {
+    box-shadow: 0 0 0 1px rgba(11, 60, 38, 0.1);
+}
+
+/* Keyframe Animations */
+@keyframes luxuriousFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-luxury {
+    animation: luxuriousFadeIn 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Utility classes for Javascript Toggle Logic */
+.hidden-menu, .hidden-section {
+    display: none !important;
+}
+
+/* Mobile Menu Transition */
+.nav-menu {
+    transition: 0.3s;
+}
+
+/* ==========================================
+   CUSTOM CSS - Tailwind Utility Companions
+   ========================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background-color: #C5A059;
+    margin: 10px auto 0 auto;
+}
+
+.luxury-title::after {
+    display: none; 
+}
+
+.bg-hero-home {
+    background-image: 
+        linear-gradient(rgba(11, 60, 38, 0.8), rgba(11, 60, 38, 0.9)), 
+        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1200');
+}
+
+.outline-frame-about {
+    outline: 4px solid #FAF6F0;
+    outline-offset: 4px;
+}
+
+.shadow-frame-about {
+    box-shadow: 0 0 0 1px rgba(11, 60, 38, 0.1);
+}
+
+@keyframes luxuriousFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-luxury {
+    animation: luxuriousFadeIn 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hidden-menu, .hidden-section {
+    display: none !important;
+}
+
+
+/* ==========================================
+   LUXURY RIGHT-SIDEBAR MOBILE NAVIGATION
+   ========================================== */
+
+.nav-menu {
+    transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1); /* Animasi meluncur halus */
+}
+
+/* Overlay State */
+#nav-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+    .nav-menu {
+        position: fixed;
+        right: -100%; /* Sembunyikan di luar layar kanan */
+        top: 0;
+        height: 100vh;
+        width: 70%;
+        max-width: 320px;
+        background-color: #052214; /* primary */
+        border-left: 1px solid rgba(197, 160, 89, 0.3); /* Garis emas di pinggir */
+        box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-menu.active {
+        right: 0; /* Munculkan ke layar */
+    }
+
+    /* Animasi Link Muncul Satu per Satu */
+    .nav-link-mobile {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease;
+    }
+
+    .nav-menu.active .nav-link-mobile {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Delay untuk tiap link agar efeknya bergantian (Staggered) */
+    .nav-menu.active li:nth-child(3) .nav-link-mobile { transition-delay: 0.1s; }
+    .nav-menu.active li:nth-child(4) .nav-link-mobile { transition-delay: 0.2s; }
+    .nav-menu.active li:nth-child(5) .nav-link-mobile { transition-delay: 0.3s; }
+    .nav-menu.active li:nth-child(6) .nav-link-mobile { transition-delay: 0.4s; }
+    .nav-menu.active li:nth-child(7) .nav-link-mobile { transition-delay: 0.5s; }
+
+    /* Animasi Hamburger jadi X */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+        background-color: #C5A059; /* Ubah warna jadi emas */
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+        background-color: #C5A059; /* Ubah warna jadi emas */
+    }
+}
